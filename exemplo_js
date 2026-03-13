@@ -1,0 +1,23 @@
+function deleteRecord(type, id) {
+    if (!confirm(`Tem certeza que deseja excluir este registro de ${type}?`)) return;
+
+    fetch(`../api/processa_${type}.php`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: id })
+    })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Registro excluído com sucesso!');
+                const frame = document.getElementById('tableFrame');
+                if (frame) frame.contentWindow.location.reload();
+            } else {
+                alert('Erro ao excluir: ' + (data.error || 'Erro desconhecido.'));
+            }
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+            alert('Erro de conexão ao tentar excluir.');
+        });
+}

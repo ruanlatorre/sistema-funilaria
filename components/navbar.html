@@ -1,0 +1,49 @@
+<!-- components/navbar.html -->
+<nav style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: var(--blue-dark); color: var(--white); border-bottom: 4px solid var(--blue-vibrant);">
+    <div style="font-size: 1.8rem; font-weight: 800; letter-spacing: 2px;">FUNILARIA E PINTURA <span style="color: var(--blue-vibrant)">R</span></div>
+    
+    <div style="display: flex; gap: 40px; font-weight: 800; letter-spacing: 1px;">
+        <a href="dashboard.html" class="nav-link" id="nav-dash" style="color: var(--white); text-decoration: none; text-transform: uppercase;">Fluxo Diretor (DRE)</a>
+        <a href="os.html" class="nav-link" style="color: var(--white); text-decoration: none; text-transform: uppercase;">Ordens de Serviço</a>
+        <a href="estoque.html" class="nav-link" style="color: var(--white); text-decoration: none; text-transform: uppercase;">Armazém Mestre</a>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 24px;">
+        <div style="text-align: right;">
+            <div id="user-display-name" style="font-weight: 800; font-size: 1rem; color: var(--white);">...</div>
+            <div id="user-display-role" style="font-weight: 600; font-size: 0.8rem; color: var(--blue-vibrant);">...</div>
+        </div>
+        <button onclick="window.Api.logout()" class="btn-sharp" style="padding: 10px 20px; border-color: var(--white); font-size: 0.8rem;">Desconectar</button>
+    </div>
+</nav>
+
+<style>
+    .nav-link { transition: color 0.2s; }
+    .nav-link:hover { color: var(--blue-vibrant) !important; }
+</style>
+
+<script>
+    // Quando o Navbar é injetado, ele levanta o perfil
+    (async function() {
+        const session = await window.Api.checkSession();
+        if(session.status === 'success') {
+            document.getElementById('user-display-name').innerText = session.data.nome;
+            // Tradução visual da Role
+            document.getElementById('user-display-role').innerText = session.data.role === 'GEST' ? 'GESTÃO EXECUTIVA' : 'MECÂNICO OPERACIONAL';
+            
+            // Controle Ocular Misto (Segurança Backend já protege os endpoints mas o frontend limpa o visual)
+            if (session.data.role !== 'GEST') {
+                const navDash = document.getElementById('nav-dash');
+                if (navDash) navDash.style.display = 'none';
+            }
+            
+            // Destaca Aba Ativa
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(l => {
+                if (window.location.pathname.includes(l.getAttribute('href'))) {
+                    l.style.borderBottom = '2px solid var(--blue-vibrant)';
+                }
+            });
+        }
+    })();
+</script>

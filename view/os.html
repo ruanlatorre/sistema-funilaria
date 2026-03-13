@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FunilariaOS - Ordens de Serviço</title>
+    <link rel="stylesheet" href="../assets/css/core.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                FunilariaOS
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    Dashboard
+                </a>
+                <a href="kanban.html" class="nav-link">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 002 2m-3-12V5a2 2 0 00-2-2H5a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2zm0 10V7m0 10a2 2 0 012 2h2a2 2 0 012-2V7a2 2 0 01-2-2h-2a2 2 0 01-2 2"></path></svg>
+                    Quadro Kanban
+                </a>
+                <a href="os.html" class="nav-link active">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    Ordens de Serviço
+                </a>
+                <a href="clientes.html" class="nav-link">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    Clientes
+                </a>
+                <a href="estoque.html" class="nav-link">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    Estoque
+                </a>
+                <a href="financeiro.html" class="nav-link">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Financeiro
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline w-full" style="color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.1);" onclick="window.Api.logout()">Sair</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-navbar" style="background: transparent;">
+                <div class="search-container" style="flex: 1; margin: 0; max-width: 400px;">
+                    <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input type="text" class="input-control" placeholder="Procurar por O.S...">
+                </div>
+                <button class="btn btn-primary" onclick="abrirModalOS()">+ Nova O.S</button>
+            </header>
+
+            <div class="page-content fade-in-up">
+                <div class="section-header">
+                    <h2 class="section-title">Gerenciamento de Ordens de Serviço</h2>
+                </div>
+
+                <div class="table-container fade-in-up delay-1">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th># ID</th>
+                                <th>Cliente / Veículo</th>
+                                <th>Descrição do Serviço</th>
+                                <th>Valor Total</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="osList">
+                            <tr><td colspan="6" style="text-align:center; padding: 30px;">Carregando ordens de serviço...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOS">
+        <div class="modal-content" style="max-width: 600px;">
+            <h2 style="margin-bottom: 20px;">Nova Ordem de Serviço</h2>
+            <form id="formOS">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Nome do Cliente</label>
+                        <input type="text" id="os-cli-nome" class="input-control" required placeholder="Ex: João Silva">
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="text" id="os-cli-tel" class="input-control" required placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label>Placa do Veículo</label>
+                        <input type="text" id="os-vei-placa" class="input-control" required placeholder="ABC-1234">
+                    </div>
+                    <div class="form-group">
+                        <label>Marca</label>
+                        <input type="text" id="os-vei-marca" class="input-control" required placeholder="Ex: VW">
+                    </div>
+                    <div class="form-group">
+                        <label>Modelo</label>
+                        <input type="text" id="os-vei-modelo" class="input-control" required placeholder="Ex: Gol">
+                    </div>
+                    <div class="form-group">
+                        <label>Valor Estimado</label>
+                        <input type="number" id="os-valor" class="input-control" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Descrição/Escopo do Serviço</label>
+                    <textarea id="os-desc" class="input-control" rows="3" required placeholder="Detalhe o que será feito..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="fecharModal('modalOS', 'formOS')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Gerar Ordem</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Editar Registro</h2>
+            <form id="editForm">
+                <input type="hidden" id="edit-id">
+                <input type="hidden" id="edit-type">
+                <div id="dynamic-fields"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../assets/js/api.js"></script>
+    <script>
+        const formatMoney = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
+
+        async function init() {
+            const session = await window.Api.checkSession();
+            if (session.status !== 'success') {
+                window.location.href = '../index.html';
+                return;
+            }
+            carregarTabela();
+        }
+
+        async function carregarTabela() {
+            try {
+                const res = await window.Api.request('/api/processa_os.php', 'GET');
+                const tbody = document.getElementById('osList');
+                tbody.innerHTML = '';
+                
+                if (res.status === 'success') {
+                    if (res.data.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 30px;">Nenhuma O.S encontrada.</td></tr>';
+                        return;
+                    }
+                    res.data.forEach(os => {
+                        const sServico = `<span class="badge ${os.status_servico === 'CONCLUIDO' ? 'badge-success' : (os.status_servico === 'EM_ANDAMENTO' ? 'badge-info' : 'badge-warning')}">${os.status_servico}</span>`;
+                        const sPagamento = `<span class="badge ${os.status_pagamento === 'PAGO' ? 'badge-success' : 'badge-error'}">${os.status_pagamento}</span>`;
+                        
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>#${os.id}</td>
+                                <td>
+                                    <strong>${os.cliente_nome}</strong><br>
+                                    <small>${os.marca} ${os.modelo} - ${os.placa}</small>
+                                </td>
+                                <td>${os.descricao}</td>
+                                <td>${formatMoney(os.valor_total)}</td>
+                                <td>
+                                    Serviço: ${sServico}<br>
+                                    Pagamento: ${sPagamento}
+                                </td>
+                                <td style="text-align: right;">
+                                    <button class="btn-icon" onclick='openUpdateModal(${JSON.stringify(os)})'><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
+                                    <button class="btn-icon danger" onclick="deleteRecord('os', ${os.id}, this)"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (e) { console.error("Erro Tabela:", e); }
+        }
+
+        function abrirModalOS() {
+            document.getElementById('modalOS').classList.add('active');
+        }
+
+        function openUpdateModal(os) {
+            const modal = document.getElementById('editModal');
+            document.getElementById('edit-id').value = os.id;
+            document.getElementById('edit-type').value = 'os';
+            document.getElementById('dynamic-fields').innerHTML = `
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="edit-desc" class="input-control" rows="3" required>${os.descricao}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Valor Total (R$)</label>
+                    <input type="number" id="edit-valor" class="input-control" value="${os.valor_total}" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Status do Serviço</label>
+                    <select id="edit-status-servico" class="input-control">
+                        <option value="PENDENTE" ${os.status_servico === 'PENDENTE' ? 'selected' : ''}>Pendente</option>
+                        <option value="EM_ANDAMENTO" ${os.status_servico === 'EM_ANDAMENTO' ? 'selected' : ''}>Em Andamento</option>
+                        <option value="CONCLUIDO" ${os.status_servico === 'CONCLUIDO' ? 'selected' : ''}>Concluído</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status do Pagamento</label>
+                    <select id="edit-status-pagamento" class="input-control">
+                        <option value="PENDENTE" ${os.status_pagamento === 'PENDENTE' ? 'selected' : ''}>Pendente (A faturar)</option>
+                        <option value="PAGO" ${os.status_pagamento === 'PAGO' ? 'selected' : ''}>Pago</option>
+                        <option value="CANCELADO" ${os.status_pagamento === 'CANCELADO' ? 'selected' : ''}>Cancelado</option>
+                    </select>
+                </div>
+            `;
+            modal.classList.add('active');
+        }
+
+        function fecharModal(id, formId) {
+            document.getElementById(id).classList.remove('active');
+            if(formId) document.getElementById(formId).reset();
+        }
+
+        async function deleteRecord(type, id, btnElement) {
+            if (!confirm(`Excluir esta Ordem?`)) return;
+            const res = await window.Api.request(`/api/processa_${type}.php`, 'DELETE', { id });
+            if (res.status === 'success') carregarTabela();
+            else alert(res.message);
+        }
+
+        function closeModal() { document.getElementById('editModal').classList.remove('active'); }
+
+        document.getElementById('editForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const body = {
+                id: document.getElementById('edit-id').value,
+                descricao: document.getElementById('edit-desc').value,
+                valor_total: document.getElementById('edit-valor').value,
+                status_servico: document.getElementById('edit-status-servico').value,
+                status_pagamento: document.getElementById('edit-status-pagamento').value,
+                action: 'update'
+            };
+            const res = await window.Api.request('/api/processa_os.php', 'POST', body);
+            if (res.status === 'success') {
+                closeModal();
+                carregarTabela();
+            } else alert(res.message);
+        });
+
+        document.getElementById('formOS').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const body = {
+                cliente_nome: document.getElementById('os-cli-nome').value,
+                cliente_telefone: document.getElementById('os-cli-tel').value,
+                veiculo_placa: document.getElementById('os-vei-placa').value,
+                veiculo_marca: document.getElementById('os-vei-marca').value,
+                veiculo_modelo: document.getElementById('os-vei-modelo').value,
+                descricao: document.getElementById('os-desc').value,
+                valor_total: document.getElementById('os-valor').value,
+                responsavel: "ADMIN"
+            };
+            const res = await window.Api.request('/api/processa_os.php', 'POST', body);
+            if (res.status === 'success') {
+                fecharModal('modalOS', 'formOS');
+                carregarTabela();
+            } else alert(res.message);
+        });
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

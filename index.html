@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funilaria e Pintura R - Acesso</title>
+    <link rel="stylesheet" href="assets/css/core.css">
+</head>
+<body>
+    <div class="h-split" style="display: flex; height: 100vh; background-color: var(--navbar-bg); color: var(--navbar-text);">
+        <div class="auth-panel-70" style="flex: 1; padding: 64px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);">
+            <h1 class="fade-in-up" style="font-size: 4rem; line-height: 1; margin: 0; color: white;">ALTA<br>PERFORMANCE<br>OFICINAL.</h1>
+            <p class="fade-in-up delay-1" style="font-size: 1.125rem; color: rgba(255,255,255,0.6); max-width: 450px; margin-top: 24px;">Gestão estrita, caixas controlados e visibilidade operacional brutal para Oficinas de Elite.</p>
+        </div>
+        <div class="auth-panel-30" style="width: 400px; padding: 64px; background: var(--surface); color: var(--text-primary); display: flex; flex-direction: column; justify-content: center;">
+            <h2 style="font-size: 1.75rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 32px;">Selecionar Perfil</h2>
+            <div class="fade-in-up delay-2" style="display: flex; flex-direction: column; gap: 16px;">
+                <button onclick="acessarSistema('GEST')" class="btn btn-outline" style="width: 100%; padding: 12px;">Acessar como Gestor</button>
+                <button onclick="acessarSistema('MEC')" class="btn btn-primary" style="width: 100%; padding: 12px;">Acessar como Oficina (O.S)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inject wrapper API.js -->
+    <script src="assets/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Auto bypass caso haja cache de qual o papel
+            if (localStorage.getItem('erp_role')) {
+                const res = await window.Api.checkSession();
+                window.location.href = res.data.role === 'GEST' ? 'view/dashboard.html' : 'view/os.html';
+            }
+        });
+
+        function acessarSistema(role) {
+            localStorage.setItem('erp_role', role);
+            window.location.href = role === 'GEST' ? 'view/dashboard.html' : 'view/os.html';
+        }
+    </script>
+</body>
+</html>
