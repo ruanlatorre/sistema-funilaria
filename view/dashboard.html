@@ -5,7 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FunilariaOS - Dashboard</title>
+    <!-- Core & Variables -->
     <link rel="stylesheet" href="../assets/css/core.css">
+    <!-- Components -->
+    <link rel="stylesheet" href="../assets/css/components/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/components/navbar.css">
+    <link rel="stylesheet" href="../assets/css/components/buttons.css">
+    <link rel="stylesheet" href="../assets/css/components/forms.css">
+    <link rel="stylesheet" href="../assets/css/components/cards.css">
+    <link rel="stylesheet" href="../assets/css/components/modals.css">
+    <link rel="stylesheet" href="../assets/css/components/badges.css">
+    <link rel="stylesheet" href="../assets/css/components/id-tag.css">
+    <link rel="stylesheet" href="../assets/css/components/utilities.css">
+    <!-- Page Specific -->
+    <link rel="stylesheet" href="../assets/css/pages/dashboard.css">
 </head>
 
 <body>
@@ -25,7 +38,11 @@
                     Dashboard
                 </a>
                 <a href="kanban.html" class="nav-link">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 002 2m-3-12V5a2 2 0 00-2-2H5a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2zm0 10V7m0 10a2 2 0 012 2h2a2 2 0 012-2V7a2 2 0 01-2-2h-2a2 2 0 01-2 2"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 002 2m-3-12V5a2 2 0 00-2-2H5a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2zm0 10V7m0 10a2 2 0 012 2h2a2 2 0 012-2V7a2 2 0 01-2-2h-2a2 2 0 01-2 2">
+                        </path>
+                    </svg>
                     Quadro Kanban
                 </a>
                 <a href="os.html" class="nav-link">
@@ -69,8 +86,8 @@
 
         <!-- Main Content -->
         <main class="main-content">
-            <header class="top-navbar" style="background: transparent;">
-                <div class="search-container" style="flex: 1; margin: 0; max-width: 400px;">
+            <header class="top-navbar">
+                <div class="search-container">
                     <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor"
                         viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -147,7 +164,7 @@
                 <input type="hidden" id="edit-id">
                 <input type="hidden" id="edit-type">
                 <div id="dynamic-fields"></div>
-                <div class="modal-actions">
+                <div class="form-actions">
                     <button type="button" class="btn btn-outline" onclick="closeModal()">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Salvar Alterações</button>
                 </div>
@@ -156,164 +173,7 @@
     </div>
 
     <script src="../assets/js/api.js"></script>
-    <script>
-        const formatMoney = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
-
-        async function init() {
-            const session = await window.Api.checkSession();
-            if (session.status !== 'success') {
-                window.location.href = '../index.html';
-                return;
-            }
-            carregarKPIs();
-            carregarTabela();
-        }
-
-        async function carregarKPIs() {
-            try {
-                const res = await window.Api.request('/api/processa_financeiro.php?action=dashboard', 'GET');
-                if (res.status === 'success') {
-                    document.getElementById('view-recebido').innerText = formatMoney(res.data.total_recebido);
-                    document.getElementById('view-areceber').innerText = formatMoney(res.data.total_a_receber);
-                }
-            } catch (e) { console.error("Erro KPIs:", e); }
-        }
-
-        async function carregarTabela() {
-            try {
-                const res = await window.Api.request('/api/processa_os.php', 'GET');
-                
-                if (res.status === 'success') {
-                    window.allOS = res.data; // Armazena globalmente para filtro
-                    renderCards(res.data);
-                }
-            } catch (e) { console.error("Erro Tabela:", e); }
-        }
-
-        function renderCards(data) {
-            const container = document.getElementById('os-container');
-            container.innerHTML = '';
-            
-            if (data.length === 0) {
-                container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding: 40px;">Nenhum serviço encontrado.</div>';
-                return;
-            }
-            
-            data.forEach(os => {
-                const sServico = `<span class="badge ${os.status_servico === 'CONCLUIDO' ? 'badge-success' : (os.status_servico === 'EM_ANDAMENTO' ? 'badge-info' : 'badge-warning')}">${os.status_servico}</span>`;
-                const sPagamento = `<span class="badge ${os.status_pagamento === 'PAGO' ? 'badge-success' : 'badge-error'}">${os.status_pagamento}</span>`;
-                
-                container.innerHTML += `
-                    <div class="card os-card">
-                        <div class="os-header">
-                            <span class="os-id">#${os.id}</span>
-                            ${sPagamento}
-                        </div>
-                        <h3 class="client-name">${os.cliente_nome}</h3>
-                        <p class="vehicle-info">${os.marca} ${os.modelo} - ${os.placa}</p>
-                        <div class="os-body">
-                            <div class="os-info-row">
-                                <span>Status Serviço</span>
-                                <strong>${sServico}</strong>
-                            </div>
-                            <div class="os-info-row">
-                                <span>Status Pagamento</span>
-                                <strong>${sPagamento}</strong>
-                            </div>
-                            <div class="os-info-row">
-                                <span>Escopo</span>
-                                <span style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${os.descricao}</span>
-                            </div>
-                        </div>
-                        <div class="os-footer" style="display:flex; justify-content: space-between; align-items:center;">
-                            <h4 style="margin:0;">${formatMoney(os.valor_total)}</h4>
-                            <div class="actions">
-                                <button class="btn-icon" onclick='openUpdateModal(${JSON.stringify(os)})'><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
-                                <button class="btn-icon danger" onclick="deleteRecord('os', ${os.id}, this)"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        // Filtro de Busca
-        document.querySelector('.top-navbar .input-control').addEventListener('input', (e) => {
-            const term = e.target.value.toLowerCase();
-            const filtered = window.allOS.filter(os => 
-                os.cliente_nome.toLowerCase().includes(term) || 
-                os.placa.toLowerCase().includes(term) || 
-                os.descricao.toLowerCase().includes(term) ||
-                os.modelo.toLowerCase().includes(term)
-            );
-            renderCards(filtered);
-        });
-
-        function openUpdateModal(os) {
-            const modal = document.getElementById('editModal');
-            document.getElementById('edit-id').value = os.id;
-            document.getElementById('edit-type').value = 'os';
-            document.getElementById('dynamic-fields').innerHTML = `
-                <div class="form-group">
-                    <label>Descrição</label>
-                    <textarea id="edit-desc" class="input-control" rows="2" required>${os.descricao}</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Valor Total (R$)</label>
-                    <input type="number" id="edit-valor" class="input-control" value="${os.valor_total}" step="0.01" required>
-                </div>
-                <div class="form-group">
-                    <label>Status do Serviço</label>
-                    <select id="edit-status-servico" class="input-control">
-                        <option value="PENDENTE" ${os.status_servico === 'PENDENTE' ? 'selected' : ''}>Pendente</option>
-                        <option value="EM_ANDAMENTO" ${os.status_servico === 'EM_ANDAMENTO' ? 'selected' : ''}>Em Andamento</option>
-                        <option value="CONCLUIDO" ${os.status_servico === 'CONCLUIDO' ? 'selected' : ''}>Concluído</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Status do Pagamento</label>
-                    <select id="edit-status-pagamento" class="input-control">
-                        <option value="PENDENTE" ${os.status_pagamento === 'PENDENTE' ? 'selected' : ''}>Pendente</option>
-                        <option value="PAGO" ${os.status_pagamento === 'PAGO' ? 'selected' : ''}>Pago</option>
-                        <option value="CANCELADO" ${os.status_pagamento === 'CANCELADO' ? 'selected' : ''}>Cancelado</option>
-                    </select>
-                </div>
-            `;
-            modal.classList.add('active');
-        }
-
-        function closeModal() { document.getElementById('editModal').classList.remove('active'); }
-
-        async function deleteRecord(type, id, btn) {
-            if (!confirm(`Excluir ${type}?`)) return;
-            const res = await window.Api.request(`/api/processa_${type}.php`, 'DELETE', { id });
-            if (res.status === 'success') {
-                const card = btn.closest('.card');
-                card.style.opacity = '0';
-                setTimeout(() => card.remove(), 300);
-            } else alert(res.message);
-        }
-
-        document.getElementById('editForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const body = {
-                id: document.getElementById('edit-id').value,
-                descricao: document.getElementById('edit-desc').value,
-                valor_total: document.getElementById('edit-valor').value,
-                status_servico: document.getElementById('edit-status-servico').value,
-                status_pagamento: document.getElementById('edit-status-pagamento').value,
-                action: 'update'
-            };
-            const res = await window.Api.request('/api/processa_os.php', 'POST', body);
-            if (res.status === 'success') {
-                closeModal();
-                carregarKPIs();
-                carregarTabela();
-            } else alert(res.message);
-        });
-
-        document.addEventListener('DOMContentLoaded', init);
-    </script>
+    <script src="../assets/js/pages/dashboard.js"></script>
 </body>
 
 </html>

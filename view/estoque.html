@@ -1,11 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FunilariaOS - Armazém</title>
+    <!-- Core & Variables -->
     <link rel="stylesheet" href="../assets/css/core.css">
+    <!-- Components -->
+    <link rel="stylesheet" href="../assets/css/components/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/components/navbar.css">
+    <link rel="stylesheet" href="../assets/css/components/buttons.css">
+    <link rel="stylesheet" href="../assets/css/components/forms.css">
+    <link rel="stylesheet" href="../assets/css/components/tables.css">
+    <link rel="stylesheet" href="../assets/css/components/modals.css">
+    <link rel="stylesheet" href="../assets/css/components/badges.css">
+    <link rel="stylesheet" href="../assets/css/components/id-tag.css">
+    <link rel="stylesheet" href="../assets/css/components/utilities.css">
 </head>
+
 <body>
     <div class="app-container">
         <!-- Sidebar -->
@@ -15,43 +28,73 @@
             </div>
             <nav class="sidebar-nav">
                 <a href="dashboard.html" class="nav-link">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                        </path>
+                    </svg>
                     Dashboard
                 </a>
                 <a href="kanban.html" class="nav-link">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 002 2m-3-12V5a2 2 0 00-2-2H5a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2zm0 10V7m0 10a2 2 0 012 2h2a2 2 0 012-2V7a2 2 0 01-2-2h-2a2 2 0 01-2 2"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 002 2m-3-12V5a2 2 0 00-2-2H5a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2zm0 10V7m0 10a2 2 0 012 2h2a2 2 0 012-2V7a2 2 0 01-2-2h-2a2 2 0 01-2 2">
+                        </path>
+                    </svg>
                     Quadro Kanban
                 </a>
                 <a href="os.html" class="nav-link">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                        </path>
+                    </svg>
                     Ordens de Serviço
                 </a>
                 <a href="clientes.html" class="nav-link">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                    </svg>
                     Clientes
                 </a>
                 <a href="estoque.html" class="nav-link active">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
                     Estoque
                 </a>
                 <a href="financeiro.html" class="nav-link">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                        </path>
+                    </svg>
                     Financeiro
                 </a>
             </nav>
             <div class="sidebar-footer">
-                <button class="btn btn-outline w-full" style="color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.1);" onclick="window.Api.logout()">Sair</button>
+                <button class="btn btn-outline w-full"
+                    style="color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.1);"
+                    onclick="window.Api.logout()">Sair</button>
             </div>
         </aside>
 
         <!-- Main Content -->
         <main class="main-content">
-            <header class="top-navbar" style="background: transparent;">
-                <div class="search-container" style="flex: 1; margin: 0; max-width: 400px;">
-                    <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <header class="top-navbar">
+                <div class="search-container">
+                    <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
                     <input type="text" class="input-control" placeholder="Procurar no estoque...">
                 </div>
-                <button class="btn btn-primary" id="btn-add-estoque" style="display:none;" onclick="abrirModalEstoque()">+ Novo Item</button>
+                <button class="btn btn-primary" id="btn-add-estoque" style="display:none;"
+                    onclick="abrirModalEstoque()">+ Novo Item</button>
             </header>
 
             <div class="page-content fade-in-up">
@@ -71,7 +114,9 @@
                             </tr>
                         </thead>
                         <tbody id="estoqueList">
-                            <tr><td colspan="5" style="text-align:center; padding: 30px;">Carregando armazém...</td></tr>
+                            <tr>
+                                <td colspan="5" style="text-align:center; padding: 30px;">Carregando armazém...</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -97,7 +142,7 @@
                     <label>Custo Unitário (R$)</label>
                     <input type="number" id="est-val" class="input-control" step="0.01" min="0" required>
                 </div>
-                <div class="modal-actions">
+                <div class="form-actions">
                     <button type="button" class="btn btn-outline" onclick="fecharModal()">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Salvar Entrada</button>
                 </div>
@@ -106,112 +151,7 @@
     </div>
 
     <script src="../assets/js/api.js"></script>
-    <script>
-        const formatMoney = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
-
-        async function init() {
-            const session = await window.Api.checkSession();
-            if (session.status !== 'success') {
-                window.location.href = '../index.html';
-                return;
-            }
-            if (session.data.role === 'GEST') document.getElementById('btn-add-estoque').style.display = 'block';
-            carregarTabela();
-        }
-
-        async function carregarTabela() {
-            try {
-                const res = await window.Api.request('/api/processa_estoque.php', 'GET');
-                const tbody = document.getElementById('estoqueList');
-                
-                if (res.status === 'success') {
-                    window.allEstoque = res.data; // Armazena globalmente para filtro
-                    renderTable(res.data);
-                }
-            } catch (e) { console.error("Erro Estoque:", e); }
-        }
-
-        function renderTable(data) {
-            const tbody = document.getElementById('estoqueList');
-            tbody.innerHTML = '';
-            
-            if (data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 30px;">Nenhum item encontrado no armazém.</td></tr>';
-                return;
-            }
-            
-            data.forEach(p => {
-                const statusBadge = p.quantidade <= 0 ? '<span class="badge badge-error">Esgotado</span>' : '';
-                tbody.innerHTML += `
-                    <tr>
-                        <td>#ITM-${p.id}</td>
-                        <td>${p.nome}</td>
-                        <td><strong>${p.quantidade}</strong> ${statusBadge}</td>
-                        <td>${formatMoney(p.valor_unitario)}</td>
-                        <td style="text-align: right;">
-                            <button class="btn-icon" onclick='abrirModalEditar(${JSON.stringify(p)})'><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
-                            <button class="btn-icon danger" onclick="deletarItem(${p.id})"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
-                        </td>
-                    </tr>
-                `;
-            });
-        }
-
-        // Filtro de Busca
-        document.querySelector('.top-navbar .input-control').addEventListener('input', (e) => {
-            const term = e.target.value.toLowerCase();
-            const filtered = window.allEstoque.filter(p => 
-                p.nome.toLowerCase().includes(term) || 
-                p.id.toString().includes(term)
-            );
-            renderTable(filtered);
-        });
-
-        function abrirModalEstoque() { 
-            document.getElementById('modalTitle').innerText = 'Nova Entrada';
-            document.getElementById('est-id').value = '';
-            document.getElementById('modalEstoque').classList.add('active'); 
-        }
-
-        function abrirModalEditar(p) {
-            document.getElementById('modalTitle').innerText = 'Editar Item';
-            document.getElementById('est-id').value = p.id;
-            document.getElementById('est-nome').value = p.nome;
-            document.getElementById('est-qtd').value = p.quantidade;
-            document.getElementById('est-val').value = p.valor_unitario;
-            document.getElementById('modalEstoque').classList.add('active');
-        }
-
-        function fecharModal() {
-            document.getElementById('modalEstoque').classList.remove('active');
-            document.getElementById('formEstoque').reset();
-        }
-
-        async function deletarItem(id) {
-            if (!confirm('Deseja excluir este item?')) return;
-            const res = await window.Api.request('/api/processa_estoque.php', 'DELETE', { id });
-            if (res.status === 'success') carregarTabela();
-            else alert(res.message);
-        }
-
-        document.getElementById('formEstoque').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const id = document.getElementById('est-id').value;
-            const body = { 
-                id: id,
-                nome: document.getElementById('est-nome').value,
-                quantidade: document.getElementById('est-qtd').value,
-                valor_unitario: document.getElementById('est-val').value,
-                action: id ? 'update' : 'create'
-            };
-            const res = await window.Api.request('/api/processa_estoque.php', 'POST', body);
-            if (res.status === 'success') {
-                fecharModal();
-                carregarTabela();
-            } else alert(res.message);
-        });
-
-        document.addEventListener('DOMContentLoaded', init);
-    </script>
+    <script src="../assets/js/pages/estoque.js"></script>
 </body>
+
 </html>

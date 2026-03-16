@@ -1,11 +1,25 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FunilariaOS - Quadro Kanban</title>
+    <!-- Core & Variables -->
     <link rel="stylesheet" href="../assets/css/core.css">
+    <!-- Components -->
+    <link rel="stylesheet" href="../assets/css/components/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/components/navbar.css">
+    <link rel="stylesheet" href="../assets/css/components/buttons.css">
+    <link rel="stylesheet" href="../assets/css/components/forms.css">
+    <link rel="stylesheet" href="../assets/css/components/modals.css">
+    <link rel="stylesheet" href="../assets/css/components/badges.css">
+    <link rel="stylesheet" href="../assets/css/components/id-tag.css">
+    <link rel="stylesheet" href="../assets/css/components/utilities.css">
+    <!-- Page Specific -->
+    <link rel="stylesheet" href="../assets/css/pages/kanban.css">
 </head>
+
 <body>
     <div class="app-container">
         <!-- Sidebar (Shared) -->
@@ -13,32 +27,57 @@
             <div class="sidebar-header">FunilariaOS</div>
             <nav class="sidebar-nav">
                 <a href="dashboard.html" class="nav-link">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                        </path>
+                    </svg>
                     Dashboard
                 </a>
                 <a href="kanban.html" class="nav-link active">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 002 2m-3-12V5a2 2 0 00-2-2H5a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2zm0 10V7m0 10a2 2 0 012 2h2a2 2 0 012-2V7a2 2 0 01-2-2h-2a2 2 0 01-2 2"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 002 2m-3-12V5a2 2 0 00-2-2H5a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2zm0 10V7m0 10a2 2 0 012 2h2a2 2 0 012-2V7a2 2 0 01-2-2h-2a2 2 0 01-2 2">
+                        </path>
+                    </svg>
                     Quadro Kanban
                 </a>
                 <a href="os.html" class="nav-link">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                        </path>
+                    </svg>
                     Ordens de Serviço
                 </a>
                 <a href="clientes.html" class="nav-link">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                    </svg>
                     Clientes
                 </a>
                 <a href="estoque.html" class="nav-link">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
                     Estoque
                 </a>
                 <a href="financeiro.html" class="nav-link">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                        </path>
+                    </svg>
                     Financeiro
                 </a>
             </nav>
             <div class="sidebar-footer">
-                <button class="btn btn-outline w-full" style="color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.1);" onclick="window.Api.logout()">Sair</button>
+                <button class="btn btn-outline w-full"
+                    style="color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.1);"
+                    onclick="window.Api.logout()">Sair</button>
             </div>
         </aside>
 
@@ -89,252 +128,28 @@
                 <h2 id="taskModalTitle">Tarefas da O.S.</h2>
                 <button class="btn-icon" onclick="closeTaskModal()">&times;</button>
             </div>
-            
+
             <div class="form-group">
                 <div style="display:flex; gap: 8px;">
-                    <input type="text" id="new-task-desc" class="input-control" placeholder="Nova tarefa (ex: Pintura porta)">
+                    <input type="text" id="new-task-desc" class="input-control"
+                        placeholder="Nova tarefa (ex: Pintura porta)">
                     <button class="btn btn-primary" onclick="addTarefa()">Add</button>
                 </div>
             </div>
 
-            <div id="tasks-list" style="max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+            <div id="tasks-list"
+                style="max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
                 <!-- Tasks dynamic -->
             </div>
-            
-            <div class="modal-actions">
+
+            <div class="form-actions">
                 <button type="button" class="btn btn-outline" onclick="closeTaskModal()">Fechar</button>
             </div>
         </div>
     </div>
 
     <script src="../assets/js/api.js"></script>
-    <script>
-        const formatMoney = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
-        let currentOsId = null;
-
-        async function init() {
-            const session = await window.Api.checkSession();
-            if (session.status !== 'success') {
-                window.location.href = '../index.html';
-                return;
-            }
-            carregarKanban();
-            setupDragAndDrop();
-        }
-
-        async function carregarKanban() {
-            try {
-                const res = await window.Api.request('/api/processa_os.php', 'GET');
-                if (res.status === 'success') {
-                    renderKanban(res.data);
-                }
-            } catch (e) { console.error("Erro Kanban:", e); }
-        }
-
-        function renderKanban(data) {
-            const containers = {
-                'PENDENTE': document.getElementById('cards-pending'),
-                'EM_ANDAMENTO': document.getElementById('cards-progress'),
-                'CONCLUIDO': document.getElementById('cards-done')
-            };
-
-            const counts = { 'PENDENTE': 0, 'EM_ANDAMENTO': 0, 'CONCLUIDO': 0 };
-
-            // Clear containers
-            Object.values(containers).forEach(c => c.innerHTML = '');
-
-            data.forEach(os => {
-                const container = containers[os.status_servico];
-                if (!container) return;
-
-                counts[os.status_servico]++;
-                
-                container.innerHTML += `
-                    <div class="kanban-card" draggable="true" data-id="${os.id}" onclick="openTaskModal(${os.id}, '${os.cliente_nome}')">
-                        <div style="display:flex; justify-content: space-between; align-items: flex-start;">
-                            <div class="kanban-card-os">#${os.id}</div>
-                            <button class="btn-icon danger" onclick="event.stopPropagation(); deleteOS(${os.id})" style="padding: 2px;">
-                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                            </button>
-                        </div>
-                        <div class="kanban-card-client">${os.cliente_nome}</div>
-                        <div class="kanban-card-vehicle">${os.marca} ${os.modelo} - ${os.placa}</div>
-                        <div class="kanban-card-footer">
-                            <strong>${formatMoney(os.valor_total)}</strong>
-                            <small>${os.responsavel}</small>
-                        </div>
-                    </div>
-                `;
-            });
-
-            document.getElementById('count-pending').innerText = counts['PENDENTE'];
-            document.getElementById('count-progress').innerText = counts['EM_ANDAMENTO'];
-            document.getElementById('count-done').innerText = counts['CONCLUIDO'];
-            
-            // Re-apply drag events to new elements
-            attachCardEvents();
-        }
-
-        async function deleteOS(id) {
-            if (!confirm("Tem certeza que deseja excluir esta O.S.? Todos os dados e anexos serão removidos.")) return;
-            try {
-                const res = await window.Api.request('/api/processa_os.php', 'DELETE', { id });
-                if (res.status === 'success') {
-                    carregarKanban();
-                } else {
-                    alert("Erro ao excluir: " + res.message);
-                }
-            } catch (err) { alert("Erro de conexão"); }
-        }
-
-        // Checklist / Task Management
-        async function openTaskModal(id, cliente) {
-            currentOsId = id;
-            document.getElementById('taskModalTitle').innerText = `Tarefas: ${cliente} (#${id})`;
-            document.getElementById('taskModal').classList.add('active');
-            carregarTarefas();
-        }
-
-        function closeTaskModal() {
-            document.getElementById('taskModal').classList.remove('active');
-            currentOsId = null;
-        }
-
-        async function carregarTarefas() {
-            const list = document.getElementById('tasks-list');
-            list.innerHTML = 'Carregando...';
-            try {
-                const res = await window.Api.request(`/api/processa_tarefas.php?os_id=${currentOsId}`, 'GET');
-                if (res.status === 'success') {
-                    renderTarefas(res.data);
-                }
-            } catch (err) { list.innerHTML = 'Erro ao carregar tarefas.'; }
-        }
-
-        function renderTarefas(tarefas) {
-            const list = document.getElementById('tasks-list');
-            list.innerHTML = '';
-            
-            if (tarefas.length === 0) {
-                list.innerHTML = '<p style="text-align:center; color: var(--text-muted);">Nenhuma tarefa cadastrada.</p>';
-                return;
-            }
-
-            tarefas.forEach(t => {
-                const item = document.createElement('div');
-                item.className = 'task-item';
-                item.style = 'display:flex; align-items:center; gap: 10px; padding: 10px; background: var(--bg-main); border-radius: 8px; justify-content: space-between;';
-                item.innerHTML = `
-                    <div style="display:flex; align-items:center; gap: 10px; flex: 1;">
-                        <input type="checkbox" ${t.concluida ? 'checked' : ''} onchange="toggleTarefa(${t.id}, this.checked)">
-                        <span style="${t.concluida ? 'text-decoration: line-through; color: var(--text-muted);' : ''}">${t.descricao}</span>
-                    </div>
-                    <button class="btn-icon danger" onclick="deleteTarefa(${t.id})">
-                        <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                    </button>
-                `;
-                list.appendChild(item);
-            });
-        }
-
-        async function addTarefa() {
-            const desc = document.getElementById('new-task-desc').value;
-            if (!desc) return;
-            try {
-                const res = await window.Api.request('/api/processa_tarefas.php', 'POST', {
-                    action: 'create',
-                    os_id: currentOsId,
-                    descricao: desc
-                });
-                if (res.status === 'success') {
-                    document.getElementById('new-task-desc').value = '';
-                    carregarTarefas();
-                }
-            } catch (err) { alert("Erro ao adicionar"); }
-        }
-
-        async function toggleTarefa(id, concluida) {
-            await window.Api.request('/api/processa_tarefas.php', 'POST', {
-                id, concluida, action: 'update'
-            });
-            carregarTarefas();
-        }
-
-        async function deleteTarefa(id) {
-            if (!confirm("Excluir esta tarefa específica?")) return;
-            await window.Api.request('/api/processa_tarefas.php', 'DELETE', { id });
-            carregarTarefas();
-        }
-
-        function attachCardEvents() {
-            const cards = document.querySelectorAll('.kanban-card');
-            cards.forEach(card => {
-                card.addEventListener('dragstart', (e) => {
-                    card.classList.add('dragging');
-                    e.dataTransfer.setData('osId', card.dataset.id);
-                });
-                card.addEventListener('dragend', () => card.classList.remove('dragging'));
-                
-                // Final drag end handler (for status update)
-                card.addEventListener('dragend', async (e) => {
-                    const draggingCard = document.querySelector('.dragging') || card;
-                    const newStatus = draggingCard.parentElement.parentElement.dataset.status;
-                    const osId = draggingCard.dataset.id;
-                    
-                    try {
-                        const res = await window.Api.request('/api/processa_os.php', 'POST', {
-                            id: osId,
-                            status_servico: newStatus,
-                            action: 'update'
-                        });
-                        if (res.status === 'success') {
-                            updateCounts();
-                        } else {
-                            carregarKanban();
-                        }
-                    } catch (err) { carregarKanban(); }
-                });
-            });
-        }
-
-        function setupDragAndDrop() {
-            const columns = document.querySelectorAll('.kanban-column');
-            columns.forEach(column => {
-                column.addEventListener('dragover', e => {
-                    e.preventDefault();
-                    const draggingCard = document.querySelector('.dragging');
-                    if (!draggingCard) return;
-                    const cardsContainer = column.querySelector('.kanban-cards');
-                    const afterElement = getDragAfterElement(cardsContainer, e.clientY);
-                    if (afterElement == null) {
-                        cardsContainer.appendChild(draggingCard);
-                    } else {
-                        cardsContainer.insertBefore(draggingCard, afterElement);
-                    }
-                });
-            });
-        }
-
-        function getDragAfterElement(container, y) {
-            const draggableElements = [...container.querySelectorAll('.kanban-card:not(.dragging)')];
-            return draggableElements.reduce((closest, child) => {
-                const box = child.getBoundingClientRect();
-                const offset = y - box.top - box.height / 2;
-                if (offset < 0 && offset > closest.offset) {
-                    return { offset: offset, element: child };
-                } else {
-                    return closest;
-                }
-            }, { offset: Number.NEGATIVE_INFINITY }).element;
-        }
-
-        function updateCounts() {
-            document.getElementById('count-pending').innerText = document.getElementById('cards-pending').childElementCount;
-            document.getElementById('count-progress').innerText = document.getElementById('cards-progress').childElementCount;
-            document.getElementById('count-done').innerText = document.getElementById('cards-done').childElementCount;
-        }
-
-        document.addEventListener('DOMContentLoaded', init);
-    </script>
+    <script src="../assets/js/pages/kanban.js"></script>
 </body>
+
 </html>

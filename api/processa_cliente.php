@@ -26,27 +26,36 @@ try {
             
             if ($action === 'update' || (isset($data['id']) && !empty($data['id']))) {
                 // Update
-                if (!isset($data['id'], $data['nome'], $data['documento'])) {
-                    throw new Exception('Dados incompletos para atualização.');
+                if (empty($data['id']) || empty($data['nome'])) {
+                    throw new Exception('Nome e ID são obrigatórios para atualização.');
                 }
                 $stmt = $db->prepare("UPDATE clientes SET nome = ?, documento = ?, telefone = ? WHERE id = ?");
                 $stmt->bind_param("sssi", $data['nome'], $data['documento'], $data['telefone'], $data['id']);
                 if ($stmt->execute()) {
                     echo json_encode(['status' => 'success']);
                 } else {
-                    throw new Exception('Erro ao atualizar cliente.');
+                    throw new Exception('Erro ao atualizar cliente: ' . $stmt->error);
                 }
             } else {
                 // Create
-                if (!isset($data['nome'], $data['documento'])) {
+                if (empty($data['nome']) || empty($data['documento'])) {
                     throw new Exception('Nome e Documento são obrigatórios.');
                 }
+                
+                // Verificar se documento já existe
+                $check = $db->prepare("SELECT id FROM clientes WHERE documento = ?");
+                $check->bind_param("s", $data['documento']);
+                $check->execute();
+                if ($check->get_result()->num_rows > 0) {
+                    throw new Exception('Este documento já está cadastrado.');
+                }
+
                 $stmt = $db->prepare("INSERT INTO clientes (nome, documento, telefone) VALUES (?, ?, ?)");
                 $stmt->bind_param("sss", $data['nome'], $data['documento'], $data['telefone']);
                 if ($stmt->execute()) {
                     echo json_encode(['status' => 'success', 'id' => $db->insert_id]);
                 } else {
-                    throw new Exception('Erro ao criar cliente.');
+                    throw new Exception('Erro ao criar cliente. Verifique se os dados estão corretos.');
                 }
             }
             break;
@@ -64,7 +73,7 @@ try {
                     throw new Exception('Registro não encontrado.');
                 }
             } else {
-                throw new Exception('Erro ao tentar excluir cliente. Verifique se ele ainda possui dados vinculados ou tente novamente.');
+                throw new Exception('Erro ao tentar excluir cliente. Verifique se há vínculos pendentes.');
             }
             break;
 
@@ -74,6 +83,6 @@ try {
             break;
     }
 } catch (Exception $e) {
-    http_response_code(isset($method) && $method === 'GET' ? 200 : 400); // Keep 200 for GET empty results if preferred, but error is error
+    http_response_code($method === 'GET' ? 200 : 400); 
     echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
 }
