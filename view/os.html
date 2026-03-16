@@ -139,22 +139,12 @@
                     </div>
                     <div class="form-group">
                         <label>Telefone</label>
-                        <input type="text" id="os-cli-tel" class="input-control" required placeholder="(00) 00000-0000">
+                        <input type="text" id="os-cli-tel" class="input-control" readonly placeholder="(00) 00000-0000">
                     </div>
                     <div class="form-group">
                         <label>Placa do Veículo</label>
-                        <input type="text" id="os-vei-placa" class="input-control" required placeholder="ABC-1234">
+                        <input type="text" id="os-vei-placa" class="input-control" required placeholder="ABC-1234" oninput="inputPlate(this)">
                     </div>
-                    <div class="form-row">
-                    <div class="form-group">
-                        <label>Placa</label>
-                        <input type="text" id="os-placa" class="input-control" required oninput="inputPlate(this)">
-                    </div>
-                    <div class="form-group">
-                        <label>Telefone</label>
-                        <input type="text" id="os-telefone" class="input-control" oninput="inputPhone(this)">
-                    </div>
-                </div>
                     <div class="form-group">
                         <label>Marca</label>
                         <input type="text" id="os-vei-marca" class="input-control" required placeholder="Ex: VW">
